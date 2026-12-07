@@ -1,1 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#166534">
+<title>Farmer Crop & Soil Helper</title>
+<style>
+:root{--green:#166534;--green2:#15803d;--pale:#f0fdf4;--ink:#17211b;--muted:#64748b;--line:#dbe5dc}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#14532d,#16a34a);color:white;padding:24px 16px 28px;text-align:center}
+header h1{font-size:clamp(24px,5vw,34px);margin:0 0 7px}header p{margin:0;opacity:.93;font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.topbar{display:flex;justify-content:flex-end;margin:0 0 14px}.topbar select{padding:10px;border:1px solid var(--line);border-radius:10px;background:white;font-weight:600}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 14px #17351c0a}
+h2{font-size:19px;margin:0 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{border:1.5px solid var(--line);border-radius:13px;padding:14px 10px;background:#fff;text-align:left;cursor:pointer;min-height:76px;font-size:15px;font-weight:650;color:#26352a}
+.choice span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
+.choice.selected{border-color:var(--green2);background:var(--pale);box-shadow:0 0 0 2px #16a34a20}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+button.primary,button.secondary{border:0;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:white;flex:1}.secondary{background:#e8f5eb;color:#14532d}
+label{font-size:13px;font-weight:650;display:block;margin:10px 0 6px}input{width:100%;padding:12px;border:1px solid #cbd5d1;border-radius:10px;font-size:16px}
+.result{display:none}.advice{border-radius:13px;padding:15px;margin:11px 0}.advice h3{margin:0 0 7px;font-size:16px}.advice p,.advice li{font-size:14px;line-height:1.55}.soil{background:#eff6ff;border-left:5px solid #3b82f6}.organic{background:#f0fdf4;border-left:5px solid #16a34a}.chemical{background:#fff7ed;border-left:5px solid #f97316}.warning{background:#fef2f2;border-left:5px solid #dc2626}
+.awareness{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.awareness article{background:#f7faf7;border:1px solid var(--line);padding:13px;border-radius:12px}.awareness h3{font-size:14px;margin:0 0 7px}.awareness p{font-size:13px;line-height:1.5;margin:0;color:#475569}
+footer{text-align:center;color:#64748b;font-size:12px;padding:20px 10px 28px}
+.smallnote{font-size:12px;color:#64748b;line-height:1.5}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.issue-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.awareness{grid-template-columns:1fr}.panel{padding:15px}.choice{min-height:68px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="appTitle">🌱 Farmer Crop & Soil Helper</h1>
+  <p id="appSubtitle">Pesticide Usage Advisory & Organic Farming Awareness · 3rd Semester Mini-Project</p>
+</header>
+<main class="wrap">
+  <div class="topbar">
+    <select id="language" aria-label="Choose language">
+      <option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option>
+    </select>
+  </div>
 
+  <section class="panel">
+    <h2 id="step1Title">1. Tap Your Crop</h2><p class="sub" id="step1Sub">Choose the crop you are growing.</p>
+    <div class="cards" id="cropCards">
+      <button class="choice selected" data-value="tomato">🍅 Tomato</button>
+      <button class="choice" data-value="paddy">🌾 Paddy</button>
+      <button class="choice" data-value="ragi">🌿 Ragi</button>
+      <button class="choice" data-value="sugarcane">🎋 Sugarcane</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 id="step2Title">2. Tap What You See on the Crop</h2><p class="sub" id="step2Sub">Select the closest visible symptom or pest.</p>
+    <div class="cards issue-cards" id="issueCards">
+      <button class="choice selected" data-value="whitefly">🪰 Whitefly / Leaf Curl</button>
+      <button class="choice" data-value="borer">🐛 Stem / Fruit Borer</button>
+      <button class="choice" data-value="spots">🍂 Leaf Spots / Blast</button>
+      <button class="choice" data-value="general">⚠️ Other Pest / Damage</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 id="step3Title">3. Select Your Soil Condition</h2><p class="sub" id="step3Sub">If you do not know, keep “No Soil Report”.</p>
+    <div class="cards" id="soilCards">
+      <button class="choice selected" data-value="unknown">❔ No Soil Report</button>
+      <button class="choice" data-value="acidic">🧪 Sour / Acidic Soil</button>
+      <button class="choice" data-value="normal">🌱 Normal Soil</button>
+      <button class="choice" data-value="alkaline">🧂 Salty / Alkaline Soil</button>
+    </div>
+    <div style="margin-top:14px">
+      <label for="ph" id="phLabel">Soil pH (optional)</label><input id="ph" type="number" min="0" max="14" step="0.1" placeholder="Example: 6.5">
+      <label for="nitrogen" id="nitrogenLabel">Available nitrogen from soil report (optional)</label><input id="nitrogen" type="number" min="0" step="any" placeholder="Enter value if available">
+      <p class="smallnote" id="soilNote">Use values from a recent soil test report. Do not guess soil pH or nutrient levels.</p>
+    </div>
+    <div class="actions">
+      <button class="primary" id="getAdvice">Get Advice</button>
+      <button class="secondary" id="listen">🔊 Listen</button>
+    </div>
+  </section>
+
+  <section class="panel result" id="results" aria-live="polite">
+    <h2 id="resultTitle">Your advisory</h2>
+    <div class="advice soil"><h3 id="soilAdviceTitle">🧪 Soil Care Advice</h3><p id="soilAdvice"></p></div>
+    <div class="advice organic"><h3 id="organicTitle">🌿 Do First: Organic & Cultural Methods</h3><p id="organicAdvice"></p></div>
+    <div class="advice chemical"><h3 id="chemicalTitle">🛡️ If the problem is severe</h3><p id="chemicalAdvice"></p></div>
+    <div class="advice warning"><h3 id="safetyTitle">⚠️ Safety first</h3><p id="safetyAdvice"></p></div>
+  </section>
+
+  <section class="panel">
+    <h2 id="awarenessTitle">🌍 Organic Farming Awareness</h2><p class="sub" id="awarenessSub">Simple practices that support healthier farms and safer food.</p>
+    <div class="awareness">
+      <article><h3 id="aware1Title">🌿 Neem-based products</h3><p id="aware1Text">Use only registered products and follow the label directions. Test on a small area first and avoid spraying when pollinators are active.</p></article>
+      <article><h3 id="aware2Title">♻️ Compost & Bio-fertilizers</h3><p id="aware2Text">Use well-decomposed compost and suitable bio-fertilizers based on crop needs and local agricultural guidance.</p></article>
+      <article><h3 id="aware3Title">🧺 Harvest safety</h3><p id="aware3Text">Follow the product label’s pre-harvest interval. Wash produce with clean water and never harvest earlier than the label permits.</p></article>
+    </div>
+  </section>
+  <p class="smallnote">Important: This educational project gives general guidance, not a diagnosis or pesticide prescription. Confirm pest identity and treatment with your local Krishi Vigyan Kendra (KVK), agriculture officer, or qualified agronomist.</p>
+</main>
+<footer>3rd Semester Engineering Mini-Project · Supports awareness of UN SDGs 2, 3 & 15</footer>
+
+<script>
+const state={lang:"en",crop:"tomato",issue:"whitefly",soil:"unknown"};
+const translations={
+en:{appTitle:"🌱 Farmer Crop & Soil Helper",appSubtitle:"Pesticide Usage Advisory & Organic Farming Awareness · 3rd Semester Mini-Project",step1Title:"1. Tap Your Crop",step1Sub:"Choose the crop you are growing.",step2Title:"2. Tap What You See on the Crop",step2Sub:"Select the closest visible symptom or pest.",step3Title:"3. Select Your Soil Condition",step3Sub:"If you do not know, keep “No Soil Report”.",phLabel:"Soil pH (optional)",nitrogenLabel:"Available nitrogen from soil report (optional)",soilNote:"Use values from a recent soil test report. Do not guess soil pH or nutrient levels.",getAdvice:"Get Advice",listen:"🔊 Listen",resultTitle:"Your advisory",soilAdviceTitle:"🧪 Soil Care Advice",organicTitle:"🌿 Do First: Organic & Cultural Methods",chemicalTitle:"🛡️ If the problem is severe",safetyTitle:"⚠️ Safety first",awarenessTitle:"🌍 Organic Farming Awareness",awarenessSub:"Simple practices that support healthier farms and safer food.",aware1Title:"🌿 Neem-based products",aware1Text:"Use only registered products and follow the label directions. Test on a small area first and avoid spraying when pollinators are active.",aware2Title:"♻️ Compost & Bio-fertilizers",aware2Text:"Use well-decomposed compost and suitable bio-fertilizers based on crop needs and local agricultural guidance.",aware3Title:"🧺 Harvest safety",aware3Text:"Follow the product label’s pre-harvest interval. Wash produce with clean water and never harvest earlier than the label permits."},
+kn:{appTitle:"🌱 ರೈತ ಬೆಳೆ ಮತ್ತು ಮಣ್ಣಿನ ಸಹಾಯಕ",appSubtitle:"ಕೀಟನಾಶಕ ಬಳಕೆ ಸಲಹೆ ಮತ್ತು ಸಾವಯವ ಕೃಷಿ ಅರಿವು · 3ನೇ ಸೆಮಿಸ್ಟರ್ ಮಿನಿ ಪ್ರಾಜೆಕ್ಟ್",step1Title:"1. ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",step1Sub:"ನೀವು ಬೆಳೆಯುತ್ತಿರುವ ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",step2Title:"2. ಬೆಳೆಯಲ್ಲಿ ಕಾಣುವ ಸಮಸ್ಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",step2Sub:"ಕಾಣುವ ಲಕ್ಷಣ ಅಥವಾ ಕೀಟಕ್ಕೆ ಹತ್ತಿರವಾದುದನ್ನು ಆಯ್ಕೆಮಾಡಿ.",step3Title:"3. ಮಣ್ಣಿನ ಸ್ಥಿತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",step3Sub:"ತಿಳಿದಿಲ್ಲದಿದ್ದರೆ “ಮಣ್ಣಿನ ವರದಿ ಇಲ್ಲ” ಆಯ್ಕೆಮಾಡಿ.",phLabel:"ಮಣ್ಣಿನ pH (ಐಚ್ಛಿಕ)",nitrogenLabel:"ವರದಿಯಲ್ಲಿರುವ ಲಭ್ಯ ಸಾರಜನಕ (ಐಚ್ಛಿಕ)",soilNote:"ಇತ್ತೀಚಿನ ಮಣ್ಣಿನ ಪರೀಕ್ಷಾ ವರದಿಯ ಮೌಲ್ಯಗಳನ್ನು ಬಳಸಿ. ಊಹಿಸಬೇಡಿ.",getAdvice:"ಸಲಹೆ ಪಡೆಯಿರಿ",listen:"🔊 ಕೇಳಿ",resultTitle:"ನಿಮ್ಮ ಸಲಹೆ",soilAdviceTitle:"🧪 ಮಣ್ಣಿನ ಆರೈಕೆ ಸಲಹೆ",organicTitle:"🌿 ಮೊದಲು ಮಾಡಿ: ಸಾವಯವ ಮತ್ತು ಕೃಷಿ ವಿಧಾನಗಳು",chemicalTitle:"🛡️ ಸಮಸ್ಯೆ ತೀವ್ರವಾಗಿದ್ದರೆ",safetyTitle:"⚠️ ಸುರಕ್ಷತೆ ಮೊದಲು",awarenessTitle:"🌍 ಸಾವಯವ ಕೃಷಿ ಅರಿವು",awarenessSub:"ಆರೋಗ್ಯಕರ ಕೃಷಿ ಮತ್ತು ಸುರಕ್ಷಿತ ಆಹಾರಕ್ಕೆ ಸರಳ ವಿಧಾನಗಳು.",aware1Title:"🌿 ಬೇವಿನ ಆಧಾರಿತ ಉತ್ಪನ್ನಗಳು",aware1Text:"ನೋಂದಾಯಿತ ಉತ್ಪನ್ನಗಳನ್ನು ಮಾತ್ರ ಬಳಸಿ ಮತ್ತು ಲೇಬಲ್ ಸೂಚನೆಗಳನ್ನು ಪಾಲಿಸಿ. ಮೊದಲು ಸಣ್ಣ ಪ್ರದೇಶದಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ.",aware2Title:"♻️ ಕಾಂಪೋಸ್ಟ್ ಮತ್ತು ಜೈವಿಕ ಗೊಬ್ಬರ",aware2Text:"ಬೆಳೆ ಅಗತ್ಯ ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ಸಲಹೆಯಂತೆ ಚೆನ್ನಾಗಿ ಕೊಳೆತ ಕಾಂಪೋಸ್ಟ್ ಹಾಗೂ ಸೂಕ್ತ ಜೈವಿಕ ಗೊಬ್ಬರ ಬಳಸಿ.",aware3Title:"🧺 ಕೊಯ್ಲಿನ ಸುರಕ್ಷತೆ",aware3Text:"ಉತ್ಪನ್ನದ ಲೇಬಲ್‌ನ ಕೊಯ್ಲಿಗೆ ಮುನ್ನ ಕಾಯುವ ಅವಧಿಯನ್ನು ಪಾಲಿಸಿ. ಅನುಮತಿಸಿದ ಸಮಯಕ್ಕಿಂತ ಮೊದಲು ಕೊಯ್ಲು ಮಾಡಬೇಡಿ."},
+hi:{appTitle:"🌱 किसान फसल और मिट्टी सहायक",appSubtitle:"कीटनाशक उपयोग सलाह और जैविक खेती जागरूकता · तृतीय सेमेस्टर मिनी-प्रोजेक्ट",step1Title:"1. अपनी फसल चुनें",step1Sub:"आप जो फसल उगा रहे हैं उसे चुनें।",step2Title:"2. फसल पर दिखने वाली समस्या चुनें",step2Sub:"दिख रहे लक्षण या कीट से मिलता विकल्प चुनें।",step3Title:"3. मिट्टी की स्थिति चुनें",step3Sub:"पता न हो तो “मिट्टी की रिपोर्ट नहीं” चुनें।",phLabel:"मिट्टी का pH (वैकल्पिक)",nitrogenLabel:"रिपोर्ट में उपलब्ध नाइट्रोजन (वैकल्पिक)",soilNote:"हाल की मिट्टी जांच रिपोर्ट के मान इस्तेमाल करें। अनुमान न लगाएं।",getAdvice:"सलाह प्राप्त करें",listen:"🔊 सुनें",resultTitle:"आपकी सलाह",soilAdviceTitle:"🧪 मिट्टी की देखभाल",organicTitle:"🌿 पहले करें: जैविक और कृषि तरीके",chemicalTitle:"🛡️ समस्या गंभीर हो तो",safetyTitle:"⚠️ सुरक्षा सबसे पहले",awarenessTitle:"🌍 जैविक खेती जागरूकता",awarenessSub:"स्वस्थ खेत और सुरक्षित भोजन के लिए सरल तरीके।",aware1Title:"🌿 नीम आधारित उत्पाद",aware1Text:"केवल पंजीकृत उत्पाद इस्तेमाल करें और लेबल के निर्देश मानें। पहले छोटे हिस्से पर जांचें।",aware2Title:"♻️ कम्पोस्ट और जैव उर्वरक",aware2Text:"फसल की जरूरत और स्थानीय कृषि सलाह के अनुसार अच्छी तरह सड़ी कम्पोस्ट और उपयुक्त जैव उर्वरक इस्तेमाल करें।",aware3Title:"🧺 कटाई की सुरक्षा",aware3Text:"उत्पाद के लेबल पर दी गई कटाई-पूर्व प्रतीक्षा अवधि का पालन करें। उससे पहले कटाई न करें।"}
+};
+const cropNames={tomato:"Tomato",paddy:"Paddy",ragi:"Ragi",sugarcane:"Sugarcane"};
+const issueNames={whitefly:"Whitefly / Leaf Curl",borer:"Stem / Fruit Borer",spots:"Leaf Spots / Blast",general:"Other Pest / Damage"};
+const soilNames={unknown:"No Soil Report",acidic:"Sour / Acidic Soil",normal:"Normal Soil",alkaline:"Salty / Alkaline Soil"};
+const advice={
+whitefly:{organic:"Inspect the underside of leaves. Remove badly affected leaves where practical, control weeds around the field, use yellow sticky traps for monitoring, and encourage beneficial insects. Avoid unnecessary broad-spectrum spraying.",chemical:"If infestation is spreading, get the pest correctly identified by an agriculture officer or KVK. Use only a currently registered product specifically labelled for this crop and pest, exactly as its label directs. Do not mix products or guess a dose."},
+borer:{organic:"Look for entry holes, frass and damaged shoots or fruits. Remove and destroy affected plant parts where practical, use crop-appropriate pheromone traps for monitoring, and remove crop residues after harvest.",chemical:"If damage is severe, seek local agricultural advice to confirm the borer species and a registered crop-specific treatment. Follow the product label exactly; never apply an unlabelled pesticide."},
+spots:{organic:"Remove heavily infected leaves where practical, avoid overhead irrigation when possible, provide suitable spacing and airflow, and use clean seed or planting material. Do not work among wet plants.",chemical:"Leaf spots and blast can have different causes. Confirm whether the problem is fungal, bacterial or non-infectious before treatment. Ask KVK or an agriculture officer for a crop-specific, registered option."},
+general:{organic:"Photograph the affected plant and inspect both sides of leaves, stems and roots. Remove severely damaged parts where practical, keep the field clean, and monitor whether symptoms spread.",chemical:"The cause is not yet clear. Do not spray a pesticide until the pest or disease is identified. Contact your local agriculture officer or KVK with clear photos and crop details."}
+};
+function setSelection(group,value){state[group]=value;document.querySelectorAll("#"+group+"Cards .choice").forEach(b=>b.classList.toggle("selected",b.dataset.value===value));}
+document.querySelectorAll("#cropCards .choice").forEach(b=>b.addEventListener("click",()=>setSelection("crop",b.dataset.value)));
+document.querySelectorAll("#issueCards .choice").forEach(b=>b.addEventListener("click",()=>setSelection("issue",b.dataset.value)));
+document.querySelectorAll("#soilCards .choice").forEach(b=>b.addEventListener("click",()=>setSelection("soil",b.dataset.value)));
+function applyLanguage(){const t=translations[state.lang];Object.keys(t).forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=t[id];});document.documentElement.lang=state.lang;}
+document.getElementById("language").addEventListener("change",e=>{state.lang=e.target.value;applyLanguage();});
+function makeAdvice(){
+ const ph=parseFloat(document.getElementById("ph").value);
+ let soilText="";
+ if(Number.isFinite(ph)&&ph>=0&&ph<=14){soilText="Your entered soil pH is "+ph+". ";if(ph<5.5)soilText+="This may indicate acidic soil; confirm with a soil test and ask for crop-specific lime recommendations. ";else if(ph>8)soilText+="This may indicate alkaline soil; confirm salinity and soil condition with a laboratory before applying amendments. ";else soilText+="This is within a commonly encountered range for many crops, but the ideal range depends on the crop. ";}
+ else if(state.soil==="acidic")soilText="You selected acidic soil. Confirm pH with a soil test before applying lime or other amendments. ";
+ else if(state.soil==="alkaline")soilText="You selected salty or alkaline soil. Test pH and electrical conductivity (EC) before choosing any soil treatment. ";
+ else if(state.soil==="normal")soilText="You selected normal soil. Maintain organic matter and follow soil-test-based nutrient recommendations. ";
+ else soilText="No soil report was selected. Arrange a soil test for pH and nutrients before applying lime, gypsum or fertilizers. ";
+ const n=document.getElementById("nitrogen").value;
+ if(n!=="")soilText+="The nitrogen value entered is "+n+" (unit not specified); interpret it only using the unit and recommendation on your soil report. ";
+ soilText+="Use balanced nutrients based on the soil-test report, crop stage and local agricultural guidance.";
+ const a=advice[state.issue];
+ document.getElementById("soilAdvice").textContent=soilText;
+ document.getElementById("organicAdvice").textContent=a.organic;
+ document.getElementById("chemicalAdvice").textContent=a.chemical;
+ document.getElementById("safetyAdvice").textContent="Wear the protective equipment stated on the product label. Keep people and animals away during application. Observe the label’s re-entry interval and pre-harvest interval. Never use a household container for pesticides, never exceed the label rate, and keep pesticides away from children, food and water.";
+ document.getElementById("results").style.display="block";
+ document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("getAdvice").addEventListener("click",makeAdvice);
+document.getElementById("listen").addEventListener("click",()=>{if(!("speechSynthesis" in window)){alert("Text-to-speech is not supported in this browser.");return;}const t=document.getElementById("results").style.display==="block"?["soilAdvice","organicAdvice","chemicalAdvice","safetyAdvice"].map(id=>document.getElementById(id).textContent).join(" "):"Select your crop, visible issue and soil condition, then tap Get Advice.";const u=new SpeechSynthesisUtterance(t);u.lang=state.lang==="kn"?"kn-IN":state.lang==="hi"?"hi-IN":"en-IN";speechSynthesis.cancel();speechSynthesis.speak(u);});
+applyLanguage();
+</script>
+</body>
+</html>
